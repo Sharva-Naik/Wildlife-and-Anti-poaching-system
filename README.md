@@ -151,7 +151,7 @@ streamlit run app.py
 - 🦏 **Rhino**
 - 🐘 **Elephant**
 - 🦅 **Bird**
-- 🦊 **Other Carnivores**
+- 🦊 **Other Carnivores,**
   **etc**
   
 ### Priority Detections (Anti-Poaching)
