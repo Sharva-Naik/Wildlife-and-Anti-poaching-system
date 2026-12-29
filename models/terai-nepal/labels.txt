@@ -1,0 +1,10 @@
+tiger,0
+bird,1
+leopard,2
+black_bear,3
+other_carnivores,4
+deer,5
+wild_boar,6
+buffalo,7
+rhino,8
+elephant,9

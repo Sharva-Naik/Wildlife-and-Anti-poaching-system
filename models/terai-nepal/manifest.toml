@@ -1,0 +1,50 @@
+[model]
+id = "terai-nepal"
+format = "onnx"
+file = "1/model.onnx"
+description = "AddaxAI / Terai Nepal classifier — MEWC kimm EfficientNetV2-M, 10 classes (Bengal tiger conservation, Terai region Nepal; Alexander Merdian-Tarko; MIT). tf2onnx from the keras3 .keras."
+domain = "camera_trap"
+task = "classifier"
+family = ["AddaxAI", "MEWC"]
+status = "active"
+license = "MIT"
+commercial_use = true
+geo_scope = "regional"
+geo_regions = ["south_asia"]
+geo_locality = "Terai lowlands, Nepal"
+reference = "Alexander Merdian-Tarko. TeraiNet (Terai Nepal classifier). Hugging Face model repository: https://huggingface.co/alexvmt/TeraiNet; project details: https://github.com/alexvmt/TeraiNet"
+hosting_status = "hosted"
+rights_status = "verified"
+commercial_use_status = "allowed"
+rights_record = "model-zoo-rights-adjudication-v1#46"
+rights_holder = "Alexander Merdian-Tarko / TeraiNet"
+license_source_url = "https://github.com/alexvmt/TeraiNet"
+original_source_url = "https://github.com/alexvmt/TeraiNet"
+conversion_permission = "verified"
+restrictions = ["attribution"]
+framework_licenses = []
+
+[preprocessing]
+method = "resize"             # mewc-keras-alex: cv2.resize((224,224)) default INTER_LINEAR (no antialias)
+input_size = [224, 224]
+layout = "nchw"
+channel_order = "rgb"
+normalization = "none"        # kimm EfficientNetV2 Rescaling(1/255)+ImageNet Normalization baked in graph; feed raw [0,255]
+interpolation = "cv2_bilinear"
+
+[inference]
+strategy = "single"
+
+[inference.trt]
+mode = "on_demand"
+
+[postprocessing]
+method = "softmax"            # terminal Softmax stripped from ONNX; engine re-applies softmax on logits
+
+[labels]
+file = "labels.txt"
+format = "name_index_csv"
+
+[provenance]
+developer = "Alexander Merdian-Tarko / TeraiNet"
+ai4g_relationship = "third_party"
