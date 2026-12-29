@@ -228,11 +228,7 @@ def detect_objects_video_optimized(image, detection_model, threshold=0.30):
                     # Extra filtering for "Person" detections (reduce false positives)
                     if det.label_id == 1:  # Person
                         # Require higher confidence for person detections
-                        if det.confidence < 0.40:
-                            continue
-                        # Check aspect ratio - persons are typically taller than wide
-                        aspect_ratio = bbox_height / (bbox_width + 0.001)
-                        if aspect_ratio < 0.8:  # Too wide to be a person
+                        if det.confidence < 0.45:
                             continue
                     
                     detections.append({
