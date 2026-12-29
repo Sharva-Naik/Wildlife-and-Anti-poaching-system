@@ -37,10 +37,10 @@ Run_Wildlife_Monitor.bat
 - **Real-Time Analysis** - Fast detection with compact YOLO model
 - **Priority Alerts** - Red alerts for persons and vehicles (anti-poaching)
 
-### 🧠 AI Models (Included)
+### 🧠 Models (Included)
 - **MegaDetectorV6 Compact** (9 MB) - Fast real-time detection
 - **MegaDetectorV6 Enhanced** (113 MB) - High-accuracy detection
-- **SpeciesNet Terai-Nepal** (202 MB) - Species classification
+- **SpeciesNet** (202 MB) - Species classification
 
 ### 📊 Data Management
 - **SQLite Database** - Automatic detection logging
