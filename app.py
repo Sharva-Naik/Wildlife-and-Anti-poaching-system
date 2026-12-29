@@ -51,10 +51,10 @@ from ui_components import (
 # High-priority species and categories for red alert
 PRIORITY_CATEGORIES = ["Tiger", "Leopard", "Sloth Bear", "Person", "Vehicle"]
 
-# Indian wildlife species mapping
+# Indian wildlife species mapping (from terai-nepal model)
 INDIA_SPECIES = [
-    "Tiger", "Leopard", "Sloth Bear", "Sambar", "Chital", 
-    "Nilgai", "Wild Boar", "Elephant", "Gaur", "Monkey"
+    "Tiger", "Leopard", "Black Bear", "Deer", "Wild Boar", 
+    "Buffalo", "Rhino", "Elephant", "Bird", "Other Carnivores"
 ]
 
 # Detection confidence thresholds
@@ -364,7 +364,8 @@ def classify_species(image_crop, speciesnet_model):
                     
                     # Filter for India-relevant species
                     india_keywords = ['tiger', 'leopard', 'bear', 'elephant', 'sambar', 
-                                     'chital', 'nilgai', 'boar', 'deer', 'monkey', 'gaur']
+                                     'chital', 'nilgai', 'boar', 'deer', 'monkey', 'gaur', 
+                                     'rhino', 'buffalo', 'bird']
                     
                     species_lower = species_name.lower()
                     is_india_species = any(keyword in species_lower for keyword in india_keywords)

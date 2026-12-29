@@ -141,17 +141,17 @@ streamlit run app.py
 
 ## 🌲 Species Detected
 
-### Wildlife (10 species)
+### Wildlife (10 species from terai-nepal model)
 - 🐯 **Tiger**
 - 🐆 **Leopard**
-- 🐻 **Sloth Bear**
-- 🦌 **Sambar Deer**
-- 🦌 **Chital (Spotted Deer)**
-- 🐃 **Nilgai**
+- 🐻 **Black Bear**
+- 🦌 **Deer** (Sambar, Chital, etc.)
 - 🐗 **Wild Boar**
+- 🐃 **Buffalo** (Water Buffalo)
+- 🦏 **Rhino** (Indian Rhinoceros)
 - 🐘 **Elephant**
-- 🐃 **Gaur (Indian Bison)**
-- 🐒 **Monkey**
+- 🦅 **Bird**
+- 🦊 **Other Carnivores** (Fox, Jackal, etc.)
 
 ### Priority Detections (Anti-Poaching)
 - 🚨 **Person** - Potential poacher
