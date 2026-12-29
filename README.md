@@ -141,7 +141,7 @@ streamlit run app.py
 
 ## 🌲 Species Detected
 
-### Wildlife (10 species from terai-nepal model)
+### Wildlife
 - 🐯 **Tiger**
 - 🐆 **Leopard**
 - 🐻 **Bear**
@@ -152,7 +152,8 @@ streamlit run app.py
 - 🐘 **Elephant**
 - 🦅 **Bird**
 - 🦊 **Other Carnivores**
-
+  etc
+  
 ### Priority Detections (Anti-Poaching)
 - 🚨 **Person** - Potential poacher
 - 🚨 **Vehicle** - Unauthorized entry
