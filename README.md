@@ -37,10 +37,10 @@ Run_Wildlife_Monitor.bat
 - **Real-Time Analysis** - Fast detection with compact YOLO model
 - **Priority Alerts** - Red alerts for persons and vehicles (anti-poaching)
 
-### 🧠 AI Models (Included)
+### 🧠 Models (Included)
 - **MegaDetectorV6 Compact** (9 MB) - Fast real-time detection
 - **MegaDetectorV6 Enhanced** (113 MB) - High-accuracy detection
-- **SpeciesNet Terai-Nepal** (202 MB) - Species classification
+- **SpeciesNet** (202 MB) - Species classification
 
 ### 📊 Data Management
 - **SQLite Database** - Automatic detection logging
@@ -144,14 +144,23 @@ streamlit run app.py
 ### Wildlife (10 species from terai-nepal model)
 - 🐯 **Tiger**
 - 🐆 **Leopard**
+<<<<<<< HEAD
 - 🐻 **Black Bear**
 - 🦌 **Deer** (Sambar, Chital, etc.)
+=======
+- 🐻 **Sloth Bear**
+- 🦌 **Deer**
+>>>>>>> 3451439f7280dae21fc18ceed77a0c1ac4b7e10a
 - 🐗 **Wild Boar**
 - 🐃 **Buffalo** (Water Buffalo)
 - 🦏 **Rhino** (Indian Rhinoceros)
 - 🐘 **Elephant**
+<<<<<<< HEAD
 - 🦅 **Bird**
 - 🦊 **Other Carnivores** (Fox, Jackal, etc.)
+=======
+- 🐃 **Gaur (Indian Bison)**
+>>>>>>> 3451439f7280dae21fc18ceed77a0c1ac4b7e10a
 
 ### Priority Detections (Anti-Poaching)
 - 🚨 **Person** - Potential poacher
@@ -279,19 +288,8 @@ See `models/*/LICENSE.md` for individual model licenses.
 ## 📞 Support
 
 - **Issues**: Open a GitHub issue
-- **Email**: [Your contact]
+- **Email**: sharvanaik20@gmail.com
 - **Documentation**: Check the docs folder
-
----
-
-## 🎯 Roadmap
-
-- [ ] Mobile app version
-- [ ] GPS location tagging
-- [ ] Multi-camera support
-- [ ] Cloud sync (optional)
-- [ ] Alert notifications
-- [ ] Species distribution mapping
 
 ---
 
