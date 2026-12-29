@@ -144,23 +144,14 @@ streamlit run app.py
 ### Wildlife (10 species from terai-nepal model)
 - 🐯 **Tiger**
 - 🐆 **Leopard**
-<<<<<<< HEAD
-- 🐻 **Black Bear**
-- 🦌 **Deer** (Sambar, Chital, etc.)
-=======
-- 🐻 **Sloth Bear**
+- 🐻 **Bear**
 - 🦌 **Deer**
->>>>>>> 3451439f7280dae21fc18ceed77a0c1ac4b7e10a
 - 🐗 **Wild Boar**
-- 🐃 **Buffalo** (Water Buffalo)
-- 🦏 **Rhino** (Indian Rhinoceros)
+- 🐃 **Buffalo & Gaur (Indian Bison)**
+- 🦏 **Rhino**
 - 🐘 **Elephant**
-<<<<<<< HEAD
 - 🦅 **Bird**
-- 🦊 **Other Carnivores** (Fox, Jackal, etc.)
-=======
-- 🐃 **Gaur (Indian Bison)**
->>>>>>> 3451439f7280dae21fc18ceed77a0c1ac4b7e10a
+- 🦊 **Other Carnivores**
 
 ### Priority Detections (Anti-Poaching)
 - 🚨 **Person** - Potential poacher
