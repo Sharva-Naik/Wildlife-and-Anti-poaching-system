@@ -151,7 +151,6 @@ streamlit run app.py
 - 🐗 **Wild Boar**
 - 🐘 **Elephant**
 - 🐃 **Gaur (Indian Bison)**
-- 🐒 **Monkey**
 
 ### Priority Detections (Anti-Poaching)
 - 🚨 **Person** - Potential poacher
