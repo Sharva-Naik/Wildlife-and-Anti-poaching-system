@@ -61,7 +61,7 @@ INDIA_SPECIES = [
 
 # Detection confidence thresholds
 CONFIDENCE_THRESHOLD = 0.25  # Standard image detection
-VIDEO_CONFIDENCE_THRESHOLD = 0.15  # Video/screen detection
+VIDEO_CONFIDENCE_THRESHOLD = 0.30  # Video/screen detection (higher to reduce false positives)
 MIN_DETECTION_SIZE = 0.003  # 0.3% of image area
 
 # Database path
@@ -164,12 +164,12 @@ def load_speciesnet():
 # DETECTION FUNCTIONS
 # =============================================================================
 
-def detect_objects_video_optimized(image, detection_model, threshold=0.20):
+def detect_objects_video_optimized(image, detection_model, threshold=0.30):
     """
     Fast real-time detection for video/live feeds:
     - Uses Compact YOLOv10 model for speed
     - Resizes input to 640px width for 4x-6x FPS boost
-    - Removes CPU-heavy denoising operations
+    - Higher threshold to reduce false positives (especially person detections)
     """
     try:
         # Always use compact model for video (faster)
@@ -205,7 +205,7 @@ def detect_objects_video_optimized(image, detection_model, threshold=0.20):
             resized,
             model=model_to_use,
             threshold=threshold,
-            max_detections=25,  # Reduced for speed
+            max_detections=20,  # Reduced for speed
             channel_order="rgb"
         )
         
@@ -221,9 +221,19 @@ def detect_objects_video_optimized(image, detection_model, threshold=0.20):
                     bbox_height = bbox.y_max - bbox.y_min
                     bbox_area = bbox_width * bbox_height
                     
-                    # Minimal filtering for video
-                    if bbox_area < MIN_DETECTION_SIZE and det.confidence < 0.25:
+                    # Stricter filtering for video to reduce false positives
+                    if bbox_area < MIN_DETECTION_SIZE:
                         continue
+                    
+                    # Extra filtering for "Person" detections (reduce false positives)
+                    if det.label_id == 1:  # Person
+                        # Require higher confidence for person detections
+                        if det.confidence < 0.40:
+                            continue
+                        # Check aspect ratio - persons are typically taller than wide
+                        aspect_ratio = bbox_height / (bbox_width + 0.001)
+                        if aspect_ratio < 0.8:  # Too wide to be a person
+                            continue
                     
                     detections.append({
                         "category": category_map.get(det.label_id, "Unknown"),
@@ -719,7 +729,7 @@ def main():
             help="Enhance image quality for better small animal detection"
         )
         
-        st.info("Video/Screen Mode: Tabs 2 & 3 automatically use aggressive video-optimized detection with threshold=0.15")
+        st.info("Video/Screen Mode: Uses optimized detection with higher threshold (0.30) to reduce false positives, especially for person detections.")
         
         st.markdown(f"<div style='height: 1px; background: {COLORS['border']}; margin: 1.5rem 0;'></div>", unsafe_allow_html=True)
         
