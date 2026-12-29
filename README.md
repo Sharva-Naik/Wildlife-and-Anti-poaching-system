@@ -284,17 +284,6 @@ See `models/*/LICENSE.md` for individual model licenses.
 
 ---
 
-## 🎯 Roadmap
-
-- [ ] Mobile app version
-- [ ] GPS location tagging
-- [ ] Multi-camera support
-- [ ] Cloud sync (optional)
-- [ ] Alert notifications
-- [ ] Species distribution mapping
-
----
-
 ## ⭐ Star This Project
 
 If this helps your conservation efforts, please star the repository!
