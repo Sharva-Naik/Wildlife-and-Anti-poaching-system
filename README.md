@@ -145,9 +145,7 @@ streamlit run app.py
 - 🐯 **Tiger**
 - 🐆 **Leopard**
 - 🐻 **Sloth Bear**
-- 🦌 **Sambar Deer**
-- 🦌 **Chital (Spotted Deer)**
-- 🐃 **Nilgai**
+- 🦌 **Deer**
 - 🐗 **Wild Boar**
 - 🐘 **Elephant**
 - 🐃 **Gaur (Indian Bison)**
