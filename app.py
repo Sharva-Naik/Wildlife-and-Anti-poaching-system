@@ -52,6 +52,8 @@ from ui_components import (
 PRIORITY_CATEGORIES = ["Tiger", "Leopard", "Sloth Bear", "Person", "Vehicle"]
 
 # Indian wildlife species mapping (from terai-nepal model)
+# Note: Model groups similar species - gaur classified as buffalo, 
+# specific deer species as deer, etc.
 INDIA_SPECIES = [
     "Tiger", "Leopard", "Black Bear", "Deer", "Wild Boar", 
     "Buffalo", "Rhino", "Elephant", "Bird", "Other Carnivores"
