@@ -227,8 +227,9 @@ def detect_objects_video_optimized(image, detection_model, threshold=0.30):
                     
                     # Extra filtering for "Person" detections (reduce false positives)
                     if det.label_id == 1:  # Person
-                        # Require higher confidence for person detections
-                        if det.confidence < 0.45:
+                        # Require much higher confidence for person detections in video
+                        # (tigers often misclassified as persons)
+                        if det.confidence < 0.65:
                             continue
                     
                     detections.append({
@@ -476,6 +477,12 @@ def process_image(image, detection_model, speciesnet_model, source_name="Image",
         y1 = int(bbox[1] * height)
         x2 = int(bbox[2] * width)
         y2 = int(bbox[3] * height)
+        
+        # Reclassify low-confidence "Person" as "Animal" for species identification
+        # (MegaDetector sometimes mistakes tigers/animals for persons)
+        if category == "Person" and confidence < 0.65 and is_video:
+            # Treat as potential animal and try species classification
+            category = "Animal"
         
         # Classify if animal
         species = None
