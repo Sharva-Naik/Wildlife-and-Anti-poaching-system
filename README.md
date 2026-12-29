@@ -279,7 +279,7 @@ See `models/*/LICENSE.md` for individual model licenses.
 ## 📞 Support
 
 - **Issues**: Open a GitHub issue
-- **Email**: [Your contact]
+- **Email**: sharvanaik20@gmail.com
 - **Documentation**: Check the docs folder
 
 ---
