@@ -152,7 +152,7 @@ streamlit run app.py
 - 🐘 **Elephant**
 - 🦅 **Bird**
 - 🦊 **Other Carnivores**
-  etc
+  **etc**
   
 ### Priority Detections (Anti-Poaching)
 - 🚨 **Person** - Potential poacher
