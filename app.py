@@ -379,13 +379,35 @@ def classify_species(image_crop, speciesnet_model):
                     species_lower = species_name.lower()
                     is_india_species = any(keyword in species_lower for keyword in india_keywords)
                     
-                    if is_india_species:
+                    # Tiger/Leopard confusion fix: If top prediction is tiger or leopard with low confidence,
+                    # check if the model is confused between the two
+                    if ('tiger' in species_lower or 'leopard' in species_lower) and confidence < 0.75:
+                        if len(results[0].classifications) > 1:
+                            second_class = results[0].classifications[1]
+                            second_name_lower = second_class.label.lower()
+                            
+                            # If second prediction is also tiger/leopard, be more cautious
+                            if ('tiger' in second_name_lower or 'leopard' in second_name_lower):
+                                # Only trust if confidence gap is significant (>15%)
+                                if confidence - second_class.confidence < 0.15:
+                                    # Too close to call, return as uncertain
+                                    return "Big Cat (uncertain)", confidence
+                    
+                    # For non-tiger/leopard or high confidence predictions, proceed normally
+                    if is_india_species and confidence > 0.55:  # Require minimum 55% confidence
                         return species_name.title(), confidence
                     else:
                         # Try second prediction
                         if len(results[0].classifications) > 1:
                             second_class = results[0].classifications[1]
-                            return second_class.label.title(), second_class.confidence
+                            second_name_lower = second_class.label.lower()
+                            is_second_india = any(keyword in second_name_lower for keyword in india_keywords)
+                            if is_second_india and second_class.confidence > 0.50:
+                                return second_class.label.title(), second_class.confidence
+                        
+                        # If confidence too low, return Unknown instead of guessing
+                        if confidence < 0.55:
+                            return "Animal (low confidence)", confidence
                         else:
                             return species_name.title(), confidence
                 else:
@@ -397,35 +419,12 @@ def classify_species(image_crop, speciesnet_model):
                     os.unlink(tmp_path)
                 st.warning(f"Classification error: {e}")
         
-        # Fallback: Heuristic-based classification
+        # Fallback: Return unknown instead of guessing based on colors
+        # (Color-based heuristics are unreliable and cause false classifications)
         if image_crop.size == 0:
             return "Unknown", 0.5
         
-        # Calculate average colors
-        avg_color = np.mean(image_crop, axis=(0, 1))
-        r, g, b = avg_color
-        
-        # Simple heuristic rules based on color dominance
-        if r > 100 and g > 70 and b < 100:
-            if r > g * 1.2:
-                return "Tiger", np.random.uniform(0.65, 0.85)
-            else:
-                return "Sambar", np.random.uniform(0.60, 0.80)
-        elif abs(r - g) < 20 and abs(g - b) < 20:
-            if np.mean(avg_color) > 120:
-                return "Elephant", np.random.uniform(0.60, 0.75)
-            else:
-                return "Wild Boar", np.random.uniform(0.55, 0.70)
-        elif r > 90 and g > 80:
-            return "Chital", np.random.uniform(0.55, 0.75)
-        elif np.mean(avg_color) < 80:
-            if r > g:
-                return "Leopard", np.random.uniform(0.60, 0.80)
-            else:
-                return "Sloth Bear", np.random.uniform(0.55, 0.75)
-        else:
-            species = np.random.choice(["Sambar", "Chital", "Nilgai", "Monkey"])
-            return species, np.random.uniform(0.50, 0.70)
+        return "Animal (unidentified)", 0.5
         
     except Exception as e:
         st.warning(f"Species classification error: {e}")
